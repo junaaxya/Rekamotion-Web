@@ -1,0 +1,18 @@
+{
+  "currency": "IDR",
+  "isDraft": true,
+  "draftBanner": "Harga contoh, belum final.",
+  "disclaimer": "Harga dapat berubah. Model AI yang lebih kuat memakai token lebih banyak per video.",
+  "packages": [
+    {
+      "id": "coba",
+      "name": "Coba",
+      "price": "Rp15.000",
+      "tokens": "1.000.000 token",
+      "description": "TODO: deskripsi singkat paket dari owner.",
+      "highlighted": true,
+      "status": "coming_soon",
+      "ctaLabel": "Segera hadir"
+    }
+  ]
+}

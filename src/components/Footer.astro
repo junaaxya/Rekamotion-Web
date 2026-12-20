@@ -1,0 +1,50 @@
+---
+const navLinks = [
+  { href: '/', label: 'Beranda' },
+  { href: '/harga', label: 'Harga' },
+  { href: '/download', label: 'Download' },
+  { href: '/privasi', label: 'Kebijakan Privasi' },
+  { href: '/syarat', label: 'Syarat Layanan' },
+];
+---
+
+<footer class="border-t border-ink/10 bg-paper">
+  <div class="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-xl">
+        <a href="/" class="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg py-1 text-ink">
+          <img
+            src="/brand/logo.svg"
+            alt="Logo RekaMotion Studio"
+            width="30"
+            height="30"
+            class="h-7.5 w-7.5 rounded-lg"
+          />
+          <span class="font-display text-base font-semibold tracking-tight">
+            RekaMotion <span class="text-accent-strong">Studio</span>
+          </span>
+        </a>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+          Aplikasi desktop dari RekaMotion Labs untuk mengubah ide singkat menjadi video animasi pendek.
+        </p>
+      </div>
+
+      <nav aria-label="Navigasi footer" class="flex max-w-md flex-wrap gap-x-5 text-sm font-semibold">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-[44px] items-center rounded-md text-ink-muted transition-colors duration-150 hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-2 border-t border-ink/10 pt-5 text-sm text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; RekaMotion Labs.</p>
+      <p>Windows, Mac, Linux (segera).</p>
+    </div>
+    <!-- TODO: tambahkan email kontak resmi setelah domain aktif. -->
+  </div>
+</footer>

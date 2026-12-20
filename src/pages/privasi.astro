@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi | RekaMotion Studio"
+  description="Draf Kebijakan Privasi untuk RekaMotion Studio oleh RekaMotion Labs."
+  currentPath="/privasi"
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div
+        role="status"
+        class="mb-8 flex items-start gap-3 rounded-2xl border border-accent/40 bg-panel p-4"
+      >
+        <Icon name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
+        <p class="text-sm leading-relaxed text-ink">
+          <strong class="font-semibold">Draf, belum direview.</strong> Dokumen ini templat sementara dan menunggu peninjauan owner serta tim hukum sebelum berlaku resmi.
+        </p>
+      </div>
+
+      <div class="border-b border-ink/10 pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-4xl font-bold text-ink sm:text-5xl">Kebijakan Privasi</h1>
+          <a
+            href="#daftar-isi"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+          >
+            Daftar isi
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+        <p class="mt-3 text-sm text-ink-subtle">
+          RekaMotion Studio, RekaMotion Labs. TODO: tanggal berlaku resmi.
+        </p>
+      </div>
+
+      <div id="daftar-isi" class="mt-6">
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">1. Ringkasan</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Kebijakan Privasi ini menjelaskan bagaimana
+              <strong class="font-semibold text-ink">RekaMotion Labs</strong> mengumpulkan,
+              menggunakan, dan menjaga informasi saat kamu menggunakan website maupun aplikasi
+              desktop <strong class="font-semibold text-ink">RekaMotion Studio</strong>.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">2. Data yang Dikumpulkan</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <ul class="list-disc space-y-2 pl-5 marker:text-accent-strong">
+              <li>
+                <strong class="font-semibold text-ink">Informasi Akun:</strong> data pendaftaran
+                dan login saat fitur akun tersedia. TODO: rincian field akun
+                (misalnya email).
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">Transaksi Paket Token:</strong> riwayat
+                pembelian paket token dan pemakaian token. TODO: rincian metode pembayaran dan
+                catatan transaksi.
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">Prompt dan Input Proyek:</strong> ide teks
+                atau link video referensi yang kamu masukkan untuk menghasilkan video. TODO:
+                penjelasan penyimpanan lokal versus pemrosesan server.
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">3. Penggunaan Data</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Data digunakan untuk menyediakan layanan RekaMotion Studio, memproses permintaan
+              pembuatan video melalui model AI yang dipilih, mengelola saldo token akun, serta
+              menjaga keamanan sistem.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">4. Pihak Ketiga dan Model AI</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Untuk memproses permintaan pembuatan cerita, suara AI, atau aset video, permintaan
+              dapat diteruskan ke penyedia model AI dan layanan pembayaran terkait. TODO: daftar
+              resmi penyedia layanan pihak ketiga dari owner.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">5. Penyimpanan dan Keamanan</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Website statis ini tidak memasang pelacak atau analytics pihak ketiga. TODO: detail
+              masa retensi data akun, log server, dan lokasi penyimpanan data dari owner.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">6. Hak Pengguna</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Pengguna berhak meminta akses, pembaruan, atau penghapusan data akun setelah layanan
+              akun aktif. TODO: mekanisme pengajuan permintaan privasi.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">7. Kontak</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Jika ada pertanyaan mengenai Kebijakan Privasi ini, hubungi RekaMotion Labs di:
+              TODO: email resmi RekaMotion Labs.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Syarat Layanan | RekaMotion Studio"
+  description="Draf Syarat Layanan untuk RekaMotion Studio oleh RekaMotion Labs."
+  currentPath="/syarat"
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div
+        role="status"
+        class="mb-8 flex items-start gap-3 rounded-2xl border border-accent/40 bg-panel p-4"
+      >
+        <Icon name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
+        <p class="text-sm leading-relaxed text-ink">
+          <strong class="font-semibold">Draf, belum direview.</strong> Dokumen ini templat sementara dan menunggu peninjauan owner serta tim hukum sebelum berlaku resmi.
+        </p>
+      </div>
+
+      <div class="border-b border-ink/10 pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-4xl font-bold text-ink sm:text-5xl">Syarat Layanan</h1>
+          <a
+            href="#daftar-isi"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+          >
+            Daftar isi
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+        <p class="mt-3 text-sm text-ink-subtle">
+          RekaMotion Studio, RekaMotion Labs. TODO: tanggal berlaku resmi.
+        </p>
+      </div>
+
+      <div id="daftar-isi" class="mt-6">
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">1. Penerimaan Syarat</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Dengan mengakses website atau menggunakan aplikasi desktop
+              <strong class="font-semibold text-ink">RekaMotion Studio</strong> dari
+              <strong class="font-semibold text-ink">RekaMotion Labs</strong>, kamu menyetujui
+              Syarat Layanan ini.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">2. Layanan RekaMotion Studio</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              RekaMotion Studio adalah aplikasi desktop untuk membuat video animasi pendek melalui
+              chat AI, preview langsung, dan ekspor MP4. Fitur dan ketersediaan platform dapat
+              diperbarui dari waktu ke waktu.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">3. Akun dan Paket Token</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <ul class="list-disc space-y-2 pl-5 marker:text-accent-strong">
+              <li>
+                Penggunaan model AI memerlukan login akun dan pembelian paket token (tanpa API key
+                pribadi).
+              </li>
+              <li>
+                Harga paket token dapat berubah sewaktu-waktu. Model AI yang lebih kuat memakai
+                token lebih banyak per video.
+              </li>
+              <li>
+                TODO: aturan masa berlaku token dan kebijakan pengembalian dana (refund) dari
+                owner.
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">4. Penggunaan yang Diperbolehkan</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Pengguna bertanggung jawab penuh atas ide, prompt, referensi link video, dan hasil
+              ekspor MP4 yang dibuat, serta wajib mematuhi hukum yang berlaku dan tidak
+              menyalahgunakan layanan.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">5. Konten dan Kekayaan Intelektual</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Merek dan perangkat lunak RekaMotion Studio tetap menjadi milik RekaMotion Labs.
+              TODO: ketentuan resmi kepemilikan dan hak penggunaan komersial atas video hasil
+              ekspor dari owner.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">6. Batasan Tanggung Jawab</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Layanan disediakan sebagaimana adanya selama pengembangan. TODO: klausul batasan
+              tanggung jawab hukum dan yurisdiksi yang berlaku dari owner.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-ink/10">
+          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">7. Kontak</h2>
+            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
+          </summary>
+          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
+            <p>
+              Pertanyaan terkait Syarat Layanan ini dapat dikirimkan ke: TODO: email resmi dan
+              detail badan hukum RekaMotion Labs.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../types/icon';
+
+const platforms: Array<{
+  name: string;
+  statusNote: string;
+  icon: IconName;
+}> = [
+  {
+    name: 'Windows',
+    statusNote: 'TODO: detail installer dari owner.',
+    icon: 'monitor',
+  },
+  {
+    name: 'macOS',
+    statusNote: 'TODO: detail installer dari owner.',
+    icon: 'apple',
+  },
+  {
+    name: 'Linux',
+    statusNote: 'Diuji di Linux. TODO: detail paket dari owner.',
+    icon: 'terminal',
+  },
+];
+---
+
+<BaseLayout
+  title="Download | RekaMotion Studio"
+  description="Download aplikasi desktop RekaMotion Studio untuk Windows, Mac, dan Linux (segera hadir)."
+  currentPath="/download"
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl font-bold text-ink sm:text-5xl">Download RekaMotion Studio.</h1>
+
+      <div class="mt-10 border-t border-ink/10">
+        {platforms.map((platform) => (
+          <article class="border-b border-ink/10 py-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-8">
+              <div class="flex items-center gap-3">
+                <Icon name={platform.icon} class="h-6 w-6 shrink-0 text-accent-strong" />
+                <h2 class="text-3xl font-bold text-ink sm:text-[2.5rem]">{platform.name}</h2>
+              </div>
+
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-ink/15 bg-panel px-5 text-sm font-semibold text-ink-muted"
+              >
+                <Icon name="download" class="h-4 w-4" />
+                Segera hadir
+              </button>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink-subtle">
+              {platform.statusNote}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted">
+        Aplikasi desktop untuk Windows, Mac, dan Linux. Belum tersedia untuk diunduh.
+        RekaMotion Studio bukan aplikasi web atau HP; semua proses berjalan di desktop.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

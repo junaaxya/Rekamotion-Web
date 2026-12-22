@@ -3,67 +3,75 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../types/icon';
 
-const platforms: Array<{
-  name: string;
-  statusNote: string;
-  icon: IconName;
-}> = [
+const platforms: Array<{ name: string; note: string; icon: IconName }> = [
   {
     name: 'Windows',
-    statusNote: 'TODO: detail installer dari owner.',
+    note: 'Installer .exe untuk Windows 64-bit, sekitar 225 MB. Mesin video sudah termasuk.',
     icon: 'monitor',
   },
   {
-    name: 'macOS',
-    statusNote: 'TODO: detail installer dari owner.',
-    icon: 'apple',
-  },
-  {
     name: 'Linux',
-    statusNote: 'Diuji di Linux. TODO: detail paket dari owner.',
+    note: 'Paket .deb untuk Ubuntu 24.04 64-bit, sekitar 95 MB. Mesin video diunduh sekali saat pertama dipakai, dengan izinmu.',
     icon: 'terminal',
   },
+];
+
+const needs = [
+  ['Internet', 'Untuk AI, suara, dan masuk akun. Menonton preview dan mengekspor video tidak memerlukannya.'],
+  ['Kartu grafis', 'Tidak wajib. Video 3D selesai lebih cepat kalau ada.'],
+  ['Prosesor', 'Ekspor dikerjakan komputermu. Video 3D pendek bisa memakan beberapa menit di laptop biasa.'],
 ];
 ---
 
 <BaseLayout
   title="Download | RekaMotion Studio"
-  description="Download aplikasi desktop RekaMotion Studio untuk Windows, Mac, dan Linux (segera hadir)."
+  description="RekaMotion Studio untuk Windows dan Linux. Segera hadir."
   currentPath="/download"
 >
   <section class="py-12 sm:py-16">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <h1 class="text-4xl font-bold text-ink sm:text-5xl">Download RekaMotion Studio.</h1>
+      <h1 class="text-4xl font-bold text-ink sm:text-5xl">Download RekaMotion Studio</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
+        Untuk Windows dan Linux. Installer sedang diuji dan belum bisa diunduh.
+      </p>
 
       <div class="mt-10 border-t border-ink/10">
         {platforms.map((platform) => (
-          <article class="border-b border-ink/10 py-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-8">
-              <div class="flex items-center gap-3">
-                <Icon name={platform.icon} class="h-6 w-6 shrink-0 text-accent-strong" />
-                <h2 class="text-3xl font-bold text-ink sm:text-[2.5rem]">{platform.name}</h2>
+          <article class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-b border-ink/10 py-7">
+            <div class="flex max-w-xl items-start gap-4">
+              <Icon name={platform.icon} class="mt-1 h-7 w-7 shrink-0 text-accent-strong" />
+              <div>
+                <h2 class="text-2xl font-bold text-ink sm:text-3xl">{platform.name}</h2>
+                <p class="mt-2 text-base leading-relaxed text-ink-muted">{platform.note}</p>
               </div>
-
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-ink/15 bg-panel px-5 text-sm font-semibold text-ink-muted"
-              >
-                <Icon name="download" class="h-4 w-4" />
-                Segera hadir
-              </button>
             </div>
-            <p class="mt-2 text-sm leading-relaxed text-ink-subtle">
-              {platform.statusNote}
-            </p>
+            <button
+              type="button"
+              disabled
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-ink/15 bg-panel px-5 text-sm font-semibold text-ink-muted"
+            >
+              <Icon name="clock" class="h-4 w-4" />
+              Segera hadir
+            </button>
           </article>
         ))}
       </div>
 
-      <p class="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted">
-        Aplikasi desktop untuk Windows, Mac, dan Linux. Belum tersedia untuk diunduh.
-        RekaMotion Studio bukan aplikasi web atau HP; semua proses berjalan di desktop.
+      <h2 class="mt-14 text-2xl font-bold text-ink">Yang dibutuhkan</h2>
+      <dl class="mt-5 grid gap-6 sm:grid-cols-3">
+        {needs.map(([name, text]) => (
+          <div>
+            <dt class="font-semibold text-ink">{name}</dt>
+            <dd class="mt-1.5 text-base leading-relaxed text-ink-muted">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-10 text-sm leading-relaxed text-ink-subtle">
+        Belum ada versi Mac, HP, atau browser. Program pihak ketiga di dalam installer tercantum di halaman
+        <a
+          href="/lisensi"
+          class="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-accent-strong"
+        >Lisensi</a>.
       </p>
     </div>
   </section>

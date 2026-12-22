@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  /** Diganti owner setelah dokumen disetujui. */
+  draft?: boolean;
+}
+
+const { title, description, currentPath, draft = true } = Astro.props;
+---
+
+<BaseLayout title={`${title} | RekaMotion Studio`} description={description} currentPath={currentPath}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    {draft && (
+      <div
+        role="status"
+        class="mb-8 flex items-start gap-3 rounded-2xl border border-accent/40 bg-panel p-4"
+      >
+        <Icon name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
+        <p class="text-sm leading-relaxed text-ink">
+          <strong class="font-semibold">Draf, belum berlaku.</strong> Isinya masih bisa berubah sebelum RekaMotion Studio dirilis.
+        </p>
+      </div>
+    )}
+    <h1 class="text-4xl font-bold text-ink sm:text-5xl">{title}</h1>
+    <p class="mb-10 mt-4 text-lg leading-relaxed text-ink-muted">{description}</p>
+    <slot />
+  </article>
+</BaseLayout>

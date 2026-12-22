@@ -1,0 +1,24 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Section from '../components/LegalSection.astro';
+---
+
+<LegalLayout
+  title="Lisensi"
+  description="Program dan pustaka milik pihak lain yang ikut di dalam RekaMotion Studio."
+  currentPath="/lisensi"
+>
+  <Section title="RekaMotion Studio">
+    <p>RekaMotion Studio adalah perangkat lunak berpemilik milik RekaMotion Labs. Di dalam installer ikut beberapa program dan pustaka milik pihak lain, yang tetap memakai lisensinya masing-masing. Daftar dan teks lengkapnya ada di aplikasi: Pengaturan → Lisensi.</p>
+  </Section>
+
+  <Section title="FFmpeg (Windows)">
+    <p>Installer Windows menyertakan <code>ffmpeg.exe</code> dan <code>ffprobe.exe</code> dengan x264, program terpisah berlisensi GNU GPL versi 2 atau yang lebih baru. Kami membangunnya tanpa mengubah kodenya. Kamu boleh memakai, mempelajari, mengubah, dan membagikannya menurut lisensi itu, juga mengganti berkasnya dengan build sendiri.</p>
+    <p>Kode sumber lengkapnya ikut terpasang di folder <code>runtime/ffmpeg/source</code>. TODO: tautan unduhan <code>ffmpeg-source.tar</code> untuk setiap versi installer yang bisa diunduh.</p>
+    <p>FFmpeg adalah merek milik Fabrice Bellard. RekaMotion tidak berafiliasi dengan proyek FFmpeg atau x264.</p>
+  </Section>
+
+  <Section title="Website ini">
+    <p>Huruf Bricolage Grotesque, Plus Jakarta Sans, dan JetBrains Mono memakai SIL Open Font License 1.1. Ikon dari Lucide memakai lisensi ISC.</p>
+  </Section>
+</LegalLayout>

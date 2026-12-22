@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../types/icon';
-import VideoPlaceholder from '../components/VideoPlaceholder.astro';
+import ExampleVideo from '../components/ExampleVideo.astro';
 import { videoStyles, styleCategories } from '../data/styles';
 
 const featuredStyle = videoStyles.find((item) => item.featured) ?? videoStyles[0];
@@ -63,12 +63,12 @@ const faqs = [
   {
     question: 'Apakah RekaMotion Studio berjalan di browser atau HP?',
     answer:
-      'Tidak. RekaMotion Studio adalah aplikasi desktop. Aplikasi baru diuji di Linux, dan versi Windows, Mac, serta Linux akan tersedia segera.',
+      'Tidak. RekaMotion Studio adalah aplikasi desktop. Rilis pertamanya untuk Windows dan Linux; versi Mac belum ada.',
   },
   {
     question: 'Apakah saya perlu menyiapkan API key sendiri?',
     answer:
-      'Tidak perlu. RekaMotion Studio bekerja tanpa API key: kamu cukup login, membeli paket token, lalu memilih model AI dari daftar yang tersedia.',
+      'Tidak perlu. Masuk dengan email, pilih paket bulanan, lalu pilih model AI dari daftar. Kalau punya AI sendiri, aplikasinya juga bisa dipakai tanpa paket.',
   },
   {
     question: 'Format dan durasi video apa saja yang didukung?',
@@ -83,7 +83,12 @@ const faqs = [
   {
     question: 'Bagaimana sistem harga dan tokennya?',
     answer:
-      'RekaMotion Studio memakai sistem paket token. Daftar harga contoh ada di halaman Harga. Harga dapat berubah, dan model AI yang lebih kuat memakai token lebih banyak per video.',
+      'Paketnya bulanan dan berisi token untuk AI dan suara. Semua paket mendapat gaya, alat edit, dan ekspor yang sama. Harga contohnya ada di halaman Harga dan belum final. Model AI yang lebih kuat memakai token lebih banyak per video.',
+  },
+  {
+    question: 'Apakah videoku diunggah ke server?',
+    answer:
+      'Tidak. Proyek dan hasil ekspor disimpan di komputermu, dan ekspor dikerjakan komputermu sendiri. Yang dikirim ke AI adalah ide, chat, lampiran, dan beberapa gambar dari video saat hasilnya diperiksa.',
   },
   {
     question: 'Apakah ada fitur posting otomatis ke TikTok, Instagram, atau YouTube?',
@@ -126,7 +131,7 @@ const faqs = [
               <span id="download-os-label">Download untuk desktop</span>
             </button>
             <span id="download-os-status" class="text-xs leading-relaxed text-ink-muted">
-              Segera hadir
+              Windows dan Linux, segera hadir
             </span>
           </div>
           <a
@@ -139,12 +144,7 @@ const faqs = [
       </div>
 
       <div class="lg:col-span-5">
-        <VideoPlaceholder
-          aspect="9/16"
-          poster="/placeholders/hero-video-poster.svg"
-          todoLabel="TODO: video contoh Twist Story 9:16 dari owner"
-          class="mx-auto w-full max-w-[280px] sm:max-w-[300px]"
-        />
+        <ExampleVideo class="mx-auto w-full max-w-[280px] sm:max-w-[300px]" />
       </div>
     </div>
   </section>
@@ -171,7 +171,7 @@ const faqs = [
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold text-ink sm:text-5xl">Pilih gaya video.</h2>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
-        Dua belas gaya untuk berbagai cerita.
+        Twist Story sudah selesai diuji. Gaya lain masih Eksperimen: bisa dipakai, tetapi hasilnya belum sekonsisten itu.
       </p>
 
       <div class="mt-8 flex flex-wrap gap-2">
@@ -198,15 +198,18 @@ const faqs = [
       >
         <div>
           <h3 class="text-2xl font-bold text-ink sm:text-3xl">{featuredStyle.name}</h3>
+          <p class="mt-2 text-sm font-semibold text-accent-strong">Teruji</p>
           <p class="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
             Misteri harian bertokoh 3D kartun.
           </p>
         </div>
-        <VideoPlaceholder
-          aspect="9/16"
-          poster="/placeholders/hero-video-poster.svg"
-          todoLabel="TODO: preview gaya Twist Story 9:16 dari owner"
-          class="mx-auto w-full max-w-[160px]"
+        <img
+          src="/media/contoh-lupa-bayar-parkir.webp"
+          alt="Cuplikan video Twist Story"
+          width="720"
+          height="1280"
+          loading="lazy"
+          class="mx-auto w-full max-w-[160px] rounded-2xl border border-ink/10"
         />
       </article>
 
@@ -218,6 +221,7 @@ const faqs = [
             class="border-b border-ink/10 py-4"
           >
             <h3 class="text-lg font-semibold text-ink">{style.name}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{style.description}</p>
           </article>
         ))}
       </div>
@@ -245,53 +249,20 @@ const faqs = [
     </div>
   </section>
 
-  <section id="contoh-hasil" class="border-y border-ink/10 bg-panel py-16 sm:py-20">
+  <section id="tampilan" class="border-y border-ink/10 bg-panel py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="flex items-center gap-3 text-4xl font-bold text-ink sm:text-5xl">
-        <Icon name="play" class="h-7 w-7 shrink-0 text-accent-strong" />
-        Contoh hasil.
-      </h2>
+      <h2 class="text-4xl font-bold text-ink sm:text-5xl">Chat di kiri, video di kanan.</h2>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
-        Slot video contoh menunggu aset owner.
+        Minta perubahan dengan kalimat biasa. Video, suara, dan caption-nya ikut berubah di sebelahnya. Aplikasinya membawa proyek contoh dan panduan singkat untuk mulai.
       </p>
-
-      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
-        <article class="lg:col-span-3">
-          <h3 class="text-lg font-semibold text-ink">Twist Story 9:16</h3>
-          <VideoPlaceholder
-            aspect="9/16"
-            poster="/placeholders/hero-video-poster.svg"
-            todoLabel="TODO: video contoh Twist Story 9:16 dari owner"
-            class="mt-3"
-          />
-        </article>
-        <article class="lg:col-span-3">
-          <h3 class="text-lg font-semibold text-ink">Social Reels</h3>
-          <VideoPlaceholder
-            aspect="9/16"
-            poster="/placeholders/sample-vertical-poster.svg"
-            todoLabel="TODO: video contoh Social Reels 9:16 dari owner"
-            class="mt-3"
-          />
-        </article>
-        <article class="sm:col-span-2 lg:col-span-6">
-          <h3 class="text-lg font-semibold text-ink">Flat Explainer</h3>
-          <VideoPlaceholder
-            aspect="16/9"
-            poster="/placeholders/sample-horizontal-poster.svg"
-            todoLabel="TODO: video contoh Flat Explainer 16:9 dari owner"
-            class="mt-3"
-          />
-        </article>
-      </div>
-
-      <p class="mt-8 text-sm leading-relaxed text-ink-subtle">
-        Status rilis dan installer tersedia di
-        <a
-          href="/download"
-          class="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-accent-strong"
-        >halaman Download</a>.
-      </p>
+      <img
+        src="/media/studio.webp"
+        alt="Tampilan RekaMotion Studio: kolom chat, preview video, narasi, musik, dan efek suara"
+        width="1440"
+        height="900"
+        loading="lazy"
+        class="mt-10 w-full rounded-2xl border border-ink/10"
+      />
     </div>
   </section>
 
@@ -333,7 +304,7 @@ const faqs = [
           if (/win/.test(ua) || /win/.test(platform)) {
             osLabel.textContent = 'Download untuk Windows';
           } else if (/mac/.test(ua) || /mac/.test(platform)) {
-            osLabel.textContent = 'Download untuk macOS';
+            osLabel.textContent = 'Belum ada versi Mac';
           } else if (/linux|x11/.test(ua) || /linux|x11/.test(platform)) {
             osLabel.textContent = 'Download untuk Linux';
           }

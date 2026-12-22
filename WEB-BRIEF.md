@@ -23,11 +23,13 @@ Untuk siapa: kreator TikTok, Reels, dan Shorts, UMKM yang butuh video promo, ser
 - Cek kualitas otomatis (teks terlalu kecil, caption meleset, adegan tanpa gerakan) sebelum ekspor.
 - Ekspor MP4.
 - Tiru gaya dari link video sebagai referensi.
-- **Tanpa API key:** pengguna login, membeli paket token, lalu memilih model AI dari daftar.
+- **Tanpa API key:** pengguna login, membeli paket bulanan, lalu memilih model AI dari daftar. Pengguna yang punya AI sendiri bisa memakai aplikasi tanpa paket.
+- Semua gaya, alat, dan ekspor sama di semua paket, tanpa watermark. Paket hanya membedakan token, model, dan suara.
+- Hanya Twist Story yang berstatus Teruji. Gaya lain ditulis sebagai Eksperimen.
 
 ## 3. Yang BELUM boleh dijanjikan
 - Tanggal rilis dan tombol download aktif. Tulis "Segera hadir".
-- Aplikasi Windows dan Mac. Saat ini aplikasi baru diuji di Linux. Tulis "Windows, Mac, Linux (segera)".
+- Aplikasi Mac. Rilis pertama untuk Windows dan Linux. Tulis "Windows dan Linux, segera hadir".
 - Posting otomatis ke TikTok, Instagram, atau YouTube.
 - Aplikasi web atau HP. RekaMotion adalah aplikasi desktop.
 - Angka pengguna, testimoni, atau logo klien. Jangan dikarang.
@@ -38,7 +40,10 @@ Simpan di satu file data, misalnya `src/data/packages.json`, agar mudah diganti 
 
 | Paket | Harga | Isi |
 |---|---|---|
-| Coba | Rp15.000 | 1.000.000 token |
+| Lite | Rp19.000/bulan | 1 juta token |
+| Creator | Rp49.000/bulan | 3 juta token |
+| Pro | Rp99.000/bulan | 7 juta token |
+| Studio | Rp199.000/bulan | 16 juta token |
 
 Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token lebih banyak per video." Jangan menulis berapa video per paket sampai owner memberi angkanya.
 
@@ -52,13 +57,13 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 ## 6. Halaman
 1. **Beranda:** hero dengan video contoh dan tombol "Segera hadir" (belum ada paket gratis), cara kerja 3 langkah, galeri gaya video, fitur, contoh hasil, dan FAQ.
 2. **Harga:** dibaca dari `packages.json`.
-3. **Download:** Windows, Mac, Linux, dengan tombol nonaktif bertuliskan "Segera hadir".
-4. **Kebijakan Privasi** dan **Syarat Layanan:** template, setiap halaman diberi banner "Draf, belum direview".
+3. **Download:** Windows dan Linux, dengan tombol nonaktif bertuliskan "Segera hadir".
+4. **Kebijakan Privasi**, **Syarat Layanan**, **Pengembalian Dana**, dan **Lisensi:** diberi banner "Draf, belum berlaku" sampai owner menyetujuinya.
 5. **/akun:** halaman kosong untuk login dan beli token. Backend-nya ada di server RekaMotion dan kontrak API-nya akan diberikan nanti. Jangan membuat backend sendiri.
 
 ## 7. Teknologi yang disarankan
 - **Astro + Tailwind CSS**, output statis.
-- Hosting: Cloudflare Pages atau Vercel. Domain menyusul.
+- Hosting: Cloudflare Pages. Alamat: `rekamotion.navashove.web.id`.
 - Ringan dan cepat: target Lighthouse di atas 90, gambar dioptimasi, video contoh pakai `preload="none"` dan poster.
 
 ## 8. Aturan

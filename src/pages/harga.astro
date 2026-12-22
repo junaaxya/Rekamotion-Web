@@ -3,85 +3,82 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import packagesData from '../data/packages.json';
 
-const primaryCtaLabel = packagesData.packages[0]?.ctaLabel ?? 'Segera hadir';
+const same = [
+  'Semua gaya video dan alat edit',
+  'Revisi lewat chat dan riwayat versi',
+  'Ekspor MP4 tanpa watermark',
+];
+const rules = [
+  'Bayar sekali untuk satu bulan. Tidak ada perpanjangan otomatis.',
+  'Perkiraan token tampil sebelum pesan dikirim, dan kamu bisa memasang batasnya.',
+  'Jawaban yang gagal tidak memotong token.',
+  'Paket habis? Proyek lama tetap bisa dibuka dan diekspor.',
+];
 ---
 
 <BaseLayout
-  title="Harga Paket Token | RekaMotion Studio"
-  description="Daftar paket token RekaMotion Studio. Tanpa API key: login, beli paket token, lalu pilih model AI dari daftar."
+  title="Harga | RekaMotion Studio"
+  description="Paket bulanan RekaMotion AI. Tanpa API key: masuk dengan email, pilih paket, lalu pilih model AI. Alat dan ekspornya sama di semua paket."
   currentPath="/harga"
 >
   <section class="py-12 sm:py-16">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <h1 class="text-4xl font-bold text-ink sm:text-5xl">Paket Token</h1>
-        <p class="mt-4 text-lg leading-relaxed text-ink-muted">
-          Tanpa API key. Login, beli token, pilih model AI.
-        </p>
-        <div class="mt-6">
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            class="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink"
-          >
-            <Icon name="clock" class="h-4 w-4" />
-            {primaryCtaLabel}
-          </button>
-        </div>
-      </div>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl font-bold text-ink sm:text-5xl">Paket bulanan</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
+        Tanpa API key. Masuk dengan email, pilih paket, lalu pilih model AI. Yang berbeda hanya jumlah token serta pilihan model dan suara.
+      </p>
 
       {packagesData.isDraft && (
-        <div
+        <p
           role="status"
-          class="mt-8 flex items-center gap-3 rounded-2xl border border-accent/40 bg-panel p-4 text-sm text-ink"
+          class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-accent/40 bg-panel px-4 py-3 text-sm font-semibold text-ink"
         >
           <Icon name="alert-triangle" class="h-5 w-5 shrink-0 text-accent-strong" />
-          <p class="font-semibold">{packagesData.draftBanner}</p>
-        </div>
+          {packagesData.draftBanner}
+        </p>
       )}
 
-      <div class="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div class="grid gap-6 lg:col-span-7">
-          {packagesData.packages.map((pkg) => (
-            <article
-              class={`rounded-2xl border p-6 sm:p-8 ${
-                pkg.highlighted
-                  ? 'border-accent/35 bg-panel'
-                  : 'border-ink/10 bg-panel'
-              }`}
-            >
-              <h2 class="text-3xl font-bold text-ink sm:text-[2.5rem]">{pkg.name}</h2>
-              <p class="mt-5 font-display text-5xl font-bold text-ink">{pkg.price}</p>
-              <p class="mt-2 text-lg font-semibold text-accent-strong">{pkg.tokens}</p>
-              <p class="mt-4 text-base leading-relaxed text-ink-muted">
-                {pkg.description}
-              </p>
+      <ul class="mt-8 grid overflow-hidden rounded-2xl border border-ink/10 bg-panel sm:grid-cols-2 lg:grid-cols-4">
+        {packagesData.packages.map((pkg) => (
+          <li class="-mb-px -mr-px border-b border-r border-ink/10 p-6">
+            <h2 class="text-xl font-semibold text-ink">{pkg.name}</h2>
+            <p class="mt-4 font-display text-4xl font-bold text-ink">{pkg.price}</p>
+            <p class="mt-1 text-sm text-ink-subtle">per bulan</p>
+            <p class="mt-4 text-base font-semibold text-accent-strong">{pkg.tokens}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm leading-relaxed text-ink-subtle">
+        {packagesData.disclaimer} Pembelian dibuka saat rilis.
+      </p>
 
-              <ul class="mt-6 space-y-3 text-base text-ink-muted">
-                <li class="flex items-start gap-3">
-                  <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent-strong" />
-                  <span>Tanpa API key</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent-strong" />
-                  <span>Pilih model AI dari daftar</span>
-                </li>
-              </ul>
-
-              <p class="mt-6 text-sm leading-relaxed text-ink-subtle">
-                Pembelian token dibuka saat rilis.
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <aside class="rounded-2xl border border-ink/10 bg-panel p-6 sm:p-8 lg:col-span-5">
-          <h2 class="text-2xl font-bold text-ink sm:text-[2.5rem]">Catatan harga.</h2>
-          <p class="mt-4 text-base leading-relaxed text-ink-muted">
-            {packagesData.disclaimer}
+      <div class="mt-14 grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 class="text-2xl font-bold text-ink">Sama di semua paket</h2>
+          <ul class="mt-5 space-y-3 text-base text-ink-muted">
+            {same.map((item) => (
+              <li class="flex items-start gap-3">
+                <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent-strong" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 text-base leading-relaxed text-ink-muted">
+            Punya AI sendiri? Aplikasinya bisa dipakai tanpa paket, dengan alat yang sama. Biaya AI-nya mengikuti penyedia yang kamu pakai.
           </p>
-        </aside>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-ink">Aturan yang perlu kamu tahu</h2>
+          <ul class="mt-5 list-disc space-y-3 pl-5 text-base leading-relaxed text-ink-muted marker:text-accent-strong">
+            {rules.map((item) => <li>{item}</li>)}
+          </ul>
+          <a
+            href="/refund"
+            class="mt-6 inline-flex min-h-[44px] items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-accent-strong"
+          >
+            Aturan pengembalian dana
+          </a>
+        </div>
       </div>
     </div>
   </section>

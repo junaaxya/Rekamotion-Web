@@ -1,148 +1,67 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Section from '../components/LegalSection.astro';
 ---
 
-<BaseLayout
-  title="Syarat Layanan | RekaMotion Studio"
-  description="Draf Syarat Layanan untuk RekaMotion Studio oleh RekaMotion Labs."
+<LegalLayout
+  title="Syarat Layanan"
+  description="Aturan memakai aplikasi RekaMotion Studio dan layanan RekaMotion AI."
   currentPath="/syarat"
 >
-  <section class="py-12 sm:py-16">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div
-        role="status"
-        class="mb-8 flex items-start gap-3 rounded-2xl border border-accent/40 bg-panel p-4"
-      >
-        <Icon name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
-        <p class="text-sm leading-relaxed text-ink">
-          <strong class="font-semibold">Draf, belum direview.</strong> Dokumen ini templat sementara dan menunggu peninjauan owner serta tim hukum sebelum berlaku resmi.
-        </p>
-      </div>
+  <Section title="Kesepakatan">
+    <p>Dengan memasang aplikasi atau membuat akun, kamu menyetujui syarat ini. Kalau kamu memakainya untuk usaha, kamu menyatakan berwenang mewakili usaha itu. Pengguna di bawah 18 tahun perlu izin orang tua atau wali.</p>
+  </Section>
 
-      <div class="border-b border-ink/10 pb-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h1 class="text-4xl font-bold text-ink sm:text-5xl">Syarat Layanan</h1>
-          <a
-            href="#daftar-isi"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
-          >
-            Daftar isi
-            <Icon name="arrow-right" class="h-4 w-4" />
-          </a>
-        </div>
-        <p class="mt-3 text-sm text-ink-subtle">
-          RekaMotion Studio, RekaMotion Labs. TODO: tanggal berlaku resmi.
-        </p>
-      </div>
+  <Section title="Aplikasi dan RekaMotion AI">
+    <ul>
+      <li><strong>RekaMotion Studio</strong> adalah aplikasi desktop untuk membuat dan mengekspor video. Semua gaya, alat edit, dan ekspor tersedia sama untuk semua pengguna, tanpa watermark.</li>
+      <li><strong>RekaMotion AI</strong> adalah layanan berbayar yang menyediakan model AI dan suara lewat paket bulanan. Paket hanya membedakan jumlah token serta pilihan model dan suara.</li>
+      <li>Gaya bertanda <strong>Eksperimen</strong> belum selesai diuji dan hasilnya bisa kurang rapi.</li>
+    </ul>
+  </Section>
 
-      <div id="daftar-isi" class="mt-6">
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">1. Penerimaan Syarat</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              Dengan mengakses website atau menggunakan aplikasi desktop
-              <strong class="font-semibold text-ink">RekaMotion Studio</strong> dari
-              <strong class="font-semibold text-ink">RekaMotion Labs</strong>, kamu menyetujui
-              Syarat Layanan ini.
-            </p>
-          </div>
-        </details>
+  <Section title="Paket bulanan dan token">
+    <ul>
+      <li>Satu pembayaran berlaku untuk satu bulan. Tidak ada perpanjangan atau penarikan dana otomatis.</li>
+      <li>Kuota diberikan sekali per bulan. Sisa kuota tidak pindah ke bulan berikutnya, kecuali tertulis lain di paketnya.</li>
+      <li>Kalau kamu memperpanjang lebih awal, bulan baru dimulai setelah bulan yang sekarang selesai.</li>
+      <li>Token adalah satuan saldo layanan kami, bukan uang, dan tidak bisa diuangkan atau dipindahkan.</li>
+      <li>Perkiraan dan batas token tampil sebelum kamu mengirim pesan atau membuat suara. Jawaban yang gagal tidak dipotong. Jawaban yang kamu hentikan di tengah dihitung sebesar yang sudah dibuat.</li>
+      <li>Harga dan isi paket yang sudah kamu bayar tidak berubah sampai bulannya selesai.</li>
+      <li>Saat paket berakhir, proyek lamamu tetap bisa dibuka dan diekspor.</li>
+    </ul>
+    <p>Aturan pengembalian dana ada di halaman <a href="/refund">Pengembalian Dana</a>.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">2. Layanan RekaMotion Studio</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              RekaMotion Studio adalah aplikasi desktop untuk membuat video animasi pendek melalui
-              chat AI, preview langsung, dan ekspor MP4. Fitur dan ketersediaan platform dapat
-              diperbarui dari waktu ke waktu.
-            </p>
-          </div>
-        </details>
+  <Section title="Hasil videomu">
+    <p>Kami tidak mengaku memiliki ide atau video buatanmu, dan kamu boleh memakainya untuk keperluan komersial sejauh diizinkan hukum dan ketentuan penyedia AI atau suara yang kamu pakai. AI bisa menghasilkan hal yang mirip untuk pengguna lain.</p>
+    <p>AI bisa keliru. Periksa fakta, nama, angka, dan narasi sebelum menerbitkan video. Beberapa platform mewajibkan label untuk konten buatan AI.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">3. Akun dan Paket Token</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <ul class="list-disc space-y-2 pl-5 marker:text-accent-strong">
-              <li>
-                Penggunaan model AI memerlukan login akun dan pembelian paket token (tanpa API key
-                pribadi).
-              </li>
-              <li>
-                Harga paket token dapat berubah sewaktu-waktu. Model AI yang lebih kuat memakai
-                token lebih banyak per video.
-              </li>
-              <li>
-                TODO: aturan masa berlaku token dan kebijakan pengembalian dana (refund) dari
-                owner.
-              </li>
-            </ul>
-          </div>
-        </details>
+  <Section title="Yang tidak boleh">
+    <ul>
+      <li>Membuat konten yang melanggar hukum, menipu, melecehkan, mengeksploitasi anak, atau menyebarkan kebencian.</li>
+      <li>Meniru suara, wajah, atau identitas orang nyata tanpa izin, atau memakai karya orang lain tanpa hak.</li>
+      <li>Menjual kembali akses RekaMotion AI, membagikan akun, atau mengakali batas pemakaian.</li>
+      <li>Mengganggu server atau mencoba masuk ke akun orang lain.</li>
+    </ul>
+    <p>Kami bisa membatasi atau menutup akun yang melanggar. Untuk pelanggaran ringan, kami memberi tahu lebih dulu.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">4. Penggunaan yang Diperbolehkan</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              Pengguna bertanggung jawab penuh atas ide, prompt, referensi link video, dan hasil
-              ekspor MP4 yang dibuat, serta wajib mematuhi hukum yang berlaku dan tidak
-              menyalahgunakan layanan.
-            </p>
-          </div>
-        </details>
+  <Section title="AI milikmu sendiri">
+    <p>Kalau kamu menghubungkan layanan AI atau suara milikmu, syarat dan biaya penyedia itu yang berlaku. Saldo RekaMotion tidak terpotong untuk bagian tersebut.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">5. Konten dan Kekayaan Intelektual</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              Merek dan perangkat lunak RekaMotion Studio tetap menjadi milik RekaMotion Labs.
-              TODO: ketentuan resmi kepemilikan dan hak penggunaan komersial atas video hasil
-              ekspor dari owner.
-            </p>
-          </div>
-        </details>
+  <Section title="Komponen pihak ketiga">
+    <p>RekaMotion Studio disertai program dan pustaka milik pihak lain yang tunduk pada lisensinya masing-masing, tercantum di Pengaturan → Lisensi dan di halaman <a href="/lisensi">Lisensi</a>. Bila syarat ini berbeda dengan lisensi komponen tersebut, lisensi komponen itulah yang berlaku untuk komponen itu. Pembatasan tentang penyalinan, perubahan, pembagian, atau rekayasa balik tidak berlaku untuk FFmpeg, x264, dan komponen lain yang lisensinya mengizinkan hal tersebut.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">6. Batasan Tanggung Jawab</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              Layanan disediakan sebagaimana adanya selama pengembangan. TODO: klausul batasan
-              tanggung jawab hukum dan yurisdiksi yang berlaku dari owner.
-            </p>
-          </div>
-        </details>
+  <Section title="Gangguan dan tanggung jawab">
+    <p>Layanan bergantung pada internet dan penyedia AI, jadi bisa terganggu. Kalau model dihentikan penyedianya, kami memberi tahu pilihan penggantinya. Simpan sendiri cadangan proyek yang penting.</p>
+    <p>TODO: batas tanggung jawab, hukum yang berlaku, dan cara penyelesaian sengketa, diisi setelah dibaca penasihat hukum. Syarat ini tidak mengurangi hakmu menurut Undang-Undang Perlindungan Konsumen.</p>
+  </Section>
 
-        <details class="group border-b border-ink/10">
-          <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4">
-            <h2 class="text-2xl font-semibold text-ink sm:text-[2.5rem]">7. Kontak</h2>
-            <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent-strong" />
-          </summary>
-          <div class="pb-5 pr-8 text-base leading-relaxed text-ink-muted">
-            <p>
-              Pertanyaan terkait Syarat Layanan ini dapat dikirimkan ke: TODO: email resmi dan
-              detail badan hukum RekaMotion Labs.
-            </p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+  <Section title="Perubahan dan kontak">
+    <p>Perubahan penting diumumkan di halaman ini sebelum berlaku dan tidak mengurangi paket yang sudah dibayar. TODO: email resmi dan badan usaha RekaMotion Labs.</p>
+  </Section>
+</LegalLayout>

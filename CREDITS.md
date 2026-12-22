@@ -20,3 +20,4 @@ Daftar font, ikon, dan framework berlisensi bebas yang digunakan pada website **
 
 ## Brand Assets
 - Logo RekaMotion Studio (`public/brand/logo.svg`, `public/brand/logo-512.png`) disediakan oleh RekaMotion Labs.
+- Video contoh dan gambar aplikasi (`public/media/`) dibuat dengan RekaMotion Studio oleh RekaMotion Labs. Suara di video contoh sengaja dihapus.

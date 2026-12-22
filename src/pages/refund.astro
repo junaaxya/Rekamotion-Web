@@ -1,0 +1,35 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Section from '../components/LegalSection.astro';
+---
+
+<LegalLayout
+  title="Pengembalian Dana"
+  description="Kapan uang paket RekaMotion AI bisa kembali, dan bagaimana caranya."
+  currentPath="/refund"
+>
+  <Section title="Dikembalikan penuh">
+    <ul>
+      <li>Pembayaran tercatat dua kali untuk pesanan yang sama.</li>
+      <li>Kamu sudah membayar, tetapi paket tidak aktif dan tidak bisa kami perbaiki.</li>
+      <li>Kamu berubah pikiran dalam 7 hari dan kuota paketnya belum dipakai sama sekali.</li>
+    </ul>
+  </Section>
+
+  <Section title="Dikembalikan sebagian">
+    <p>Kalau RekaMotion AI tidak bisa dipakai lebih dari 3 hari berturut-turut karena kesalahan kami, kamu boleh memilih: masa paket diperpanjang selama gangguan, atau uang kembali sebesar sisa kuota.</p>
+  </Section>
+
+  <Section title="Tidak dikembalikan">
+    <ul>
+      <li>Kuota yang sudah dipakai, termasuk untuk hasil yang kurang sesuai selera. Coba dulu dengan video pendek dan batas token kecil.</li>
+      <li>Sisa kuota di akhir bulan.</li>
+      <li>Akun yang ditutup karena melanggar <a href="/syarat">Syarat Layanan</a>.</li>
+    </ul>
+    <p>Jawaban AI atau suara yang gagal tidak memotong token, jadi tidak perlu diajukan.</p>
+  </Section>
+
+  <Section title="Cara mengajukan">
+    <p>Kirim email dari alamat akunmu, sebutkan nomor pesanan dan alasannya. Kami menjawab paling lama 3 hari kerja, dan uang yang disetujui dikirim paling lama 14 hari kerja. TODO: email resmi, dan cara pengiriman uang sesuai layanan pembayaran.</p>
+  </Section>
+</LegalLayout>

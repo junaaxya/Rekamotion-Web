@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers: website statis saja, isi folder dist. Nama harus sama dengan nama proyeknya.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rekamotion",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

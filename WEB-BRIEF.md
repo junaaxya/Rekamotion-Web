@@ -63,7 +63,7 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 
 ## 7. Teknologi yang disarankan
 - **Astro + Tailwind CSS**, output statis.
-- Hosting: Cloudflare Pages. Alamat: `rekamotion.navashove.web.id`.
+- Hosting: Cloudflare Workers, hanya file statis (`wrangler.jsonc`). Alamat: `rekamotion.navashove.web.id`.
 - Ringan dan cepat: target Lighthouse di atas 90, gambar dioptimasi, video contoh pakai `preload="none"` dan poster.
 
 ## 8. Aturan

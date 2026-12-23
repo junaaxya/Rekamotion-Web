@@ -1,0 +1,68 @@
+---
+// Gelombang suara digambar dari rumus tetap, jadi hasil build selalu sama.
+const bars = Array.from({ length: 120 }, (_, i) => {
+  const phrase = Math.abs(Math.sin((i / 120) * Math.PI * 4)) ** 0.6;
+  return Math.round(8 + 82 * phrase * (0.45 + 0.55 * Math.abs(Math.sin(i * 2.3) * Math.cos(i * 0.7))));
+});
+const captions = [
+  { text: 'Kenapa satpam', at: 0, wide: 15 },
+  { text: 'kompleks selalu', at: 15.5, wide: 14 },
+  { text: 'telat sepuluh menit?', at: 30, wide: 18, hot: true },
+  { text: 'Tiap pagi,', at: 52, wide: 11 },
+  { text: 'Pak Joko datang', at: 63.5, wide: 15 },
+  { text: 'ngos-ngosan.', at: 79, wide: 14, hot: true },
+];
+const sounds = [6, 31, 52, 74, 90];
+const tracks = [
+  { id: 'gambar', name: 'Gambar', note: 'Tokoh, tempat, dan gerak kamera tiap adegan.' },
+  { id: 'suara', name: 'Suara', note: 'Narasi AI. Dengarkan contohnya sebelum memilih.' },
+  { id: 'caption', name: 'Caption', note: 'Muncul tepat saat katanya diucapkan.' },
+  { id: 'musik', name: 'Musik', note: 'Mengecil sendiri saat narator bicara.' },
+  { id: 'efek', name: 'Efek suara', note: 'Ditaruh di momen yang pas, bisa kamu ganti.' },
+];
+---
+
+<div class="overflow-hidden rounded-3xl border border-ink/10 bg-panel">
+  {tracks.map((track) => (
+    <div class="grid gap-3 border-b border-ink/10 p-4 last:border-b-0 sm:p-5 md:grid-cols-[230px_minmax(0,1fr)] md:items-center md:gap-6">
+      <div>
+        <h3 class="text-xl font-semibold text-ink">{track.name}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{track.note}</p>
+      </div>
+      <div class="relative h-16 overflow-hidden rounded-xl bg-paper" aria-hidden="true">
+        {track.id === 'gambar' && (
+          <div class="flex h-full" style="--strip-h:64px;--strip:url(/media/klip/satpam-strip.webp)">
+            {Array.from({ length: 14 }, (_, i) => (
+              <span class="frame h-full min-w-0 flex-1" style={`--i:${i}`}></span>
+            ))}
+          </div>
+        )}
+        {track.id === 'suara' && (
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" class="h-full w-full text-accent">
+            {bars.map((h, i) => (
+              <rect x={i * 10 + 2} y={50 - h / 2} width="5" height={h} rx="2.5" fill="currentColor" />
+            ))}
+          </svg>
+        )}
+        {track.id === 'caption' && <div class="relative h-full min-w-[720px]">{captions.map((c) => (
+          <span
+            class={`absolute inset-y-3 flex items-center overflow-hidden whitespace-nowrap rounded-lg px-3 text-sm font-semibold ${c.hot ? 'bg-[#ffcf33] text-[#1b0b04]' : 'bg-panel-raised text-ink'}`}
+            style={`left:${c.at}%;width:${c.wide}%`}
+          >{c.text}</span>
+        ))}</div>}
+        {track.id === 'musik' && (
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" class="h-full w-full text-[#8f6fd6]">
+            <path
+              fill="currentColor"
+              d="M0 100V28C40 28 50 66 110 66H500C560 66 560 30 600 30S640 66 700 66H1050C1110 66 1120 24 1200 24V100Z"
+            />
+          </svg>
+        )}
+        {track.id === 'efek' && sounds.map((at) => (
+          <span class="absolute top-1/2 h-7 w-7 -translate-y-1/2 rotate-45 rounded-md bg-[#2f9fc4]" style={`left:${at}%`}></span>
+        ))}
+        <span class="playhead-loop absolute inset-y-0 w-0.5 bg-ink"></span>
+      </div>
+    </div>
+  ))}
+</div>

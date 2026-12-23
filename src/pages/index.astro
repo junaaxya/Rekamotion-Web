@@ -1,61 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import type { IconName } from '../types/icon';
-import ExampleVideo from '../components/ExampleVideo.astro';
+import Stage from '../components/Stage.astro';
+import Revision from '../components/Revision.astro';
+import Tracks from '../components/Tracks.astro';
+import packagesData from '../data/packages.json';
 import { videoStyles, styleCategories } from '../data/styles';
 
-const featuredStyle = videoStyles.find((item) => item.featured) ?? videoStyles[0];
-const otherStyles = videoStyles.filter((item) => item.featured !== true);
+const withClip = videoStyles
+  .filter((item) => item.clip)
+  .sort((a, b) => Number(b.shape === 'tegak') - Number(a.shape === 'tegak'));
+const withoutClip = videoStyles.filter((item) => !item.clip);
 
 const steps = [
-  {
-    title: 'Tulis ide di chat',
-    description:
-      'Ketik ide singkat seperti cerita satpam yang telat sepuluh menit.',
-  },
-  {
-    title: 'AI menyusun video',
-    description:
-      'AI menulis cerita, animasi, suara, caption, musik, dan efek suara.',
-  },
-  {
-    title: 'Tinjau, revisi, ekspor',
-    description:
-      'Lihat preview, minta revisi lewat chat, lalu ekspor MP4.',
-  },
+  { title: 'Ketik ide', text: 'Satu kalimat cukup. Pilih gayanya kalau mau.' },
+  { title: 'AI menyusun videonya', text: 'Cerita, adegan, suara, caption, musik, dan efek suara.' },
+  { title: 'Revisi, lalu ekspor', text: 'Minta perubahan lewat chat. Hasilnya file MP4 di komputermu.' },
 ];
 
-const features: Array<{ title: string; description: string; icon: IconName }> = [
+const extras = [
   {
-    title: 'Chat AI dan preview',
-    description: 'Tulis ide, lihat preview, revisi lewat chat.',
-    icon: 'message-square',
+    title: 'Diperiksa sebelum ekspor',
+    text: 'Teks yang terlalu kecil, caption yang meleset, dan adegan yang diam ditandai lebih dulu.',
   },
   {
-    title: 'Gaya video beragam',
-    description: 'Twist Story 9:16 hingga explainer.',
-    icon: 'layers',
-  },
-  {
-    title: 'Suara AI, caption, musik, SFX',
-    description: 'Dengarkan contoh suara; caption selaras.',
-    icon: 'mic',
-  },
-  {
-    title: 'Cek kualitas otomatis',
-    description: 'Teks kecil dan adegan statis dideteksi.',
-    icon: 'shield-check',
-  },
-  {
-    title: 'Vertikal dan horizontal',
-    description: '9:16 atau 16:9 hingga 3 menit, ekspor MP4.',
-    icon: 'film',
+    title: 'Tegak atau lebar',
+    text: 'Video 9:16 untuk TikTok, Reels, dan Shorts, atau 16:9. Panjangnya sampai 3 menit.',
   },
   {
     title: 'Tiru gaya dari link',
-    description: 'Tempel video referensi; arah visual mengikuti.',
-    icon: 'link',
+    text: 'Tempel link video yang kamu suka. Arah visualnya dipakai untuk ceritamu sendiri.',
   },
 ];
 
@@ -108,71 +82,66 @@ const faqs = [
   description="Aplikasi desktop dari RekaMotion Labs yang mengubah ide singkat menjadi video animasi pendek lewat chat AI, dengan preview langsung, narasi suara AI, dan ekspor MP4."
   currentPath="/"
 >
-  <section class="border-b border-ink/10">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8">
-      <div class="lg:col-span-7">
-        <h1 class="text-4xl font-bold text-ink sm:text-5xl lg:text-6xl">
-          Ubah ide singkat jadi video animasi pendek.
-        </h1>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">
-          Tulis ide singkat, biarkan AI menyusun animasi, suara, dan musik.
+  <section class="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-12">
+      <h1 class="text-[clamp(2.6rem,6.6vw,5.9rem)] font-extrabold leading-[0.95] text-ink">
+        Ketik idenya.<br />Tonton videonya.
+      </h1>
+      <div class="lg:pb-2">
+        <p class="max-w-md text-lg leading-relaxed text-ink-muted">
+          Aplikasi desktop yang mengubah satu kalimat jadi video animasi pendek, lengkap dengan suara dan caption.
         </p>
-        <div class="mt-8 flex flex-wrap items-start gap-3">
-          <div class="flex flex-col items-start gap-1.5">
-            <button
-              id="download-os-btn"
-              type="button"
-              disabled
-              aria-disabled="true"
-              aria-describedby="download-os-status"
-              class="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink"
-            >
-              <Icon name="download" class="h-4 w-4 shrink-0" />
-              <span id="download-os-label">Download untuk desktop</span>
-            </button>
-            <span id="download-os-status" class="text-xs leading-relaxed text-ink-muted">
-              Windows dan Linux, segera hadir
-            </span>
-          </div>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <a
-            href="#cara-kerja"
-            class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-ink/15 px-5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink/30 hover:bg-panel"
+            href="/download"
+            class="inline-flex min-h-[48px] items-center rounded-xl bg-accent px-5 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover"
           >
-            Lihat cara kerja
+            Segera di Windows dan Linux
+          </a>
+          <a
+            href="/harga"
+            class="inline-flex min-h-[48px] items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-accent-strong"
+          >
+            Lihat harga
           </a>
         </div>
       </div>
-
-      <div class="lg:col-span-5">
-        <ExampleVideo class="mx-auto w-full max-w-[280px] sm:max-w-[300px]" />
-      </div>
     </div>
-  </section>
 
-  <section id="cara-kerja" class="py-20 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl font-bold text-ink sm:text-5xl">
-        Tiga langkah dari ide ke MP4.
-      </h2>
-      <ol class="mt-10 list-decimal space-y-8 border-y border-ink/10 py-8 pl-6 marker:font-semibold marker:text-accent-strong">
-        {steps.map((step) => (
-          <li class="pl-2">
-            <h3 class="text-xl font-semibold text-ink sm:text-2xl">{step.title}</h3>
-            <p class="mt-2 max-w-2xl text-base leading-relaxed text-ink-muted">
-              {step.description}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section id="gaya-video" class="border-y border-ink/10 bg-panel py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl font-bold text-ink sm:text-5xl">Pilih gaya video.</h2>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
-        Twist Story sudah selesai diuji. Gaya lain masih Eksperimen: bisa dipakai, tetapi hasilnya belum sekonsisten itu.
+    <div class="mt-8 sm:mt-10">
+      <Stage />
+      <p class="mt-3 text-sm text-ink-subtle">
+        Cuplikan video yang dibuat RekaMotion Studio dari ide itu. Diputar tanpa suara, dan waktu pembuatannya tidak ditampilkan.
       </p>
+    </div>
+
+    <ol class="mt-14 grid gap-8 sm:mt-20 md:grid-cols-3 md:gap-10" id="cara-kerja">
+      {steps.map((step, i) => (
+        <li class="flex gap-4">
+          <span class="font-display text-5xl font-bold leading-none text-accent-strong" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h2 class="text-xl font-semibold text-ink">{step.title}</h2>
+            <p class="mt-2 leading-relaxed text-ink-muted">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="revisi" class="flip overflow-hidden py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Revision />
+    </div>
+  </section>
+
+  <section id="gaya-video" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
+        <h2 class="text-4xl font-bold text-ink sm:text-6xl">Satu aplikasi, dua belas gaya.</h2>
+        <p class="text-lg leading-relaxed text-ink-muted">
+          Twist Story sudah selesai diuji. Gaya lain masih Eksperimen: bisa dipakai, tetapi hasilnya belum sekonsisten itu.
+        </p>
+      </div>
 
       <div class="mt-8 flex flex-wrap gap-2">
         {styleCategories.map((category, index) => (
@@ -180,94 +149,112 @@ const faqs = [
             type="button"
             data-style-filter={category}
             aria-pressed={index === 0 ? 'true' : 'false'}
-            class={`style-filter-btn inline-flex min-h-[44px] items-center rounded-xl border px-4 text-sm font-semibold transition-colors duration-150 ${
-              index === 0
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-ink/15 bg-paper text-ink-muted hover:border-ink/30 hover:text-ink'
-            }`}
+            class="inline-flex min-h-[44px] items-center rounded-xl border border-ink/15 px-4 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:border-ink/40 hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink"
           >
             {category}
           </button>
         ))}
       </div>
 
-      <article
-        data-style-card
-        data-category={featuredStyle.category}
-        class="mt-8 grid gap-6 rounded-2xl border border-ink/10 bg-paper p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,160px)] md:items-center"
-      >
-        <div>
-          <h3 class="text-2xl font-bold text-ink sm:text-3xl">{featuredStyle.name}</h3>
-          <p class="mt-2 text-sm font-semibold text-accent-strong">Teruji</p>
-          <p class="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
-            Misteri harian bertokoh 3D kartun.
-          </p>
-        </div>
-        <img
-          src="/media/contoh-lupa-bayar-parkir.webp"
-          alt="Cuplikan video Twist Story"
-          width="720"
-          height="1280"
-          loading="lazy"
-          class="mx-auto w-full max-w-[160px] rounded-2xl border border-ink/10"
-        />
-      </article>
-
-      <div class="mt-8 grid gap-x-8 border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-3">
-        {otherStyles.map((style) => (
-          <article
+      <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-12">
+        {withClip.map((style) => (
+          <li
             data-style-card
             data-category={style.category}
-            class="border-b border-ink/10 py-4"
+            class={style.shape === 'tegak' ? 'md:col-span-3' : 'col-span-2 md:col-span-4'}
           >
-            <h3 class="text-lg font-semibold text-ink">{style.name}</h3>
-            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{style.description}</p>
-          </article>
+            <video
+              data-loop
+              class={`w-full rounded-2xl bg-panel object-cover ${style.shape === 'tegak' ? 'aspect-[9/16]' : 'aspect-video'}`}
+              poster={`/media/klip/${style.clip}.webp`}
+              src={`/media/klip/${style.clip}.mp4`}
+              width={style.shape === 'tegak' ? 360 : 640}
+              height={style.shape === 'tegak' ? 640 : 360}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={`Contoh gaya ${style.name}`}
+            ></video>
+            <h3 class="mt-3 text-lg font-semibold text-ink">{style.name}</h3>
+            <p class={`text-sm font-semibold ${style.featured ? 'text-accent-strong' : 'text-ink-subtle'}`}>
+              {style.featured ? 'Teruji' : 'Eksperimen'}
+            </p>
+          </li>
         ))}
-      </div>
+        <li class="col-span-2 flex flex-col justify-center rounded-2xl bg-panel p-6 md:col-span-4 md:mb-13">
+          <h3 class="text-lg font-semibold text-ink">Juga ada</h3>
+          <ul class="mt-3 space-y-1.5 text-ink-muted">
+            {withoutClip.map((style) => <li>{style.name}</li>)}
+          </ul>
+        </li>
+      </ul>
+      <p class="mt-6 text-sm text-ink-subtle">Isi video di atas hanya contoh, termasuk angka dan nama produknya.</p>
     </div>
   </section>
 
-  <section id="fitur" class="py-24 sm:py-28">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl font-bold text-ink sm:text-5xl">
-        Satu aplikasi, semua komponen.
-      </h2>
-      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-        {features.map((feature) => (
-          <div class="flex gap-3">
-            <Icon name={feature.icon} class="mt-1 h-5 w-5 shrink-0 text-accent-strong" />
-            <div>
-              <h3 class="text-xl font-semibold text-ink">{feature.title}</h3>
-              <p class="mt-2 text-base leading-relaxed text-ink-muted">
-                {feature.description}
-              </p>
-            </div>
+  <section id="fitur" class="border-t border-ink/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="max-w-3xl text-4xl font-bold text-ink sm:text-6xl">Bukan cuma gambarnya yang jadi.</h2>
+      <div class="mt-10">
+        <Tracks />
+      </div>
+      <div class="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
+        {extras.map((item) => (
+          <div>
+            <h3 class="text-xl font-semibold text-ink">{item.title}</h3>
+            <p class="mt-2 leading-relaxed text-ink-muted">{item.text}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="tampilan" class="border-y border-ink/10 bg-panel py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl font-bold text-ink sm:text-5xl">Chat di kiri, video di kanan.</h2>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
-        Minta perubahan dengan kalimat biasa. Video, suara, dan caption-nya ikut berubah di sebelahnya. Aplikasinya membawa proyek contoh dan panduan singkat untuk mulai.
-      </p>
+  <section id="tampilan" class="flip pt-16 sm:pt-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
+        <h2 class="text-4xl font-bold sm:text-6xl">Chat di kiri, video di kanan.</h2>
+        <p class="text-lg leading-relaxed text-ink-muted">
+          Proyek dan hasil ekspornya tersimpan di komputermu. Aplikasinya membawa proyek contoh dan panduan singkat untuk mulai.
+        </p>
+      </div>
       <img
         src="/media/studio.webp"
         alt="Tampilan RekaMotion Studio: kolom chat, preview video, narasi, musik, dan efek suara"
         width="1440"
         height="900"
         loading="lazy"
-        class="mt-10 w-full rounded-2xl border border-ink/10"
+        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top"
       />
     </div>
   </section>
 
-  <section id="faq" class="py-20 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+  <section id="harga" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-ink sm:text-6xl">Mulai {packagesData.packages[0].price} sebulan.</h2>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
+        Tanpa API key dan tanpa perpanjangan otomatis. Gaya, alat, dan ekspornya sama di semua paket.
+      </p>
+      <ul class="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+        {packagesData.packages.map((pkg) => (
+          <li class="flex items-baseline justify-between gap-4 border-t border-ink/20 py-4 lg:block lg:py-5">
+            <h3 class="text-lg font-semibold text-ink">{pkg.name}</h3>
+            <div class="text-right lg:mt-3 lg:text-left">
+              <p class="font-display text-2xl font-bold text-ink sm:text-3xl">{pkg.price}</p>
+              <p class="mt-1 text-ink-muted">{pkg.tokens}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-ink-subtle">
+        {packagesData.isDraft && <span class="font-semibold text-accent-strong">{packagesData.draftBanner} </span>}
+        <a href="/harga" class="inline-flex min-h-[44px] items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:text-accent-strong">Baca aturan paketnya</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq" class="border-t border-ink/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <h2 class="text-4xl font-bold text-ink sm:text-5xl">
@@ -293,51 +280,43 @@ const faqs = [
     </div>
   </section>
 
-  <script is:inline>
-    (() => {
-      const osLabel = document.getElementById('download-os-label');
-      if (osLabel) {
-        const ua = (navigator.userAgent || '').toLowerCase();
-        const platform = (navigator.platform || '').toLowerCase();
-        const isMobile = /android|iphone|ipad|ipod|mobile/.test(ua);
-        if (!isMobile) {
-          if (/win/.test(ua) || /win/.test(platform)) {
-            osLabel.textContent = 'Download untuk Windows';
-          } else if (/mac/.test(ua) || /mac/.test(platform)) {
-            osLabel.textContent = 'Belum ada versi Mac';
-          } else if (/linux|x11/.test(ua) || /linux|x11/.test(platform)) {
-            osLabel.textContent = 'Download untuk Linux';
-          }
-        }
-      }
+  <section class="bg-accent text-accent-ink">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+      <h2 class="max-w-3xl text-5xl font-extrabold sm:text-7xl">Punya ide apa hari ini?</h2>
+      <a
+        href="/download"
+        class="inline-flex min-h-[52px] shrink-0 items-center self-start rounded-xl bg-accent-ink px-6 font-semibold text-[#f7f2ee] transition-colors duration-150 hover:bg-black lg:self-auto"
+      >
+        Segera di Windows dan Linux
+      </a>
+    </div>
+  </section>
 
-      const buttons = Array.from(document.querySelectorAll('[data-style-filter]'));
-      const cards = Array.from(document.querySelectorAll('[data-style-card]'));
-      const activeClasses = ['border-accent', 'bg-accent', 'text-accent-ink'];
-      const inactiveClasses = [
-        'border-ink/15',
-        'bg-paper',
-        'text-ink-muted',
-        'hover:border-ink/30',
-        'hover:text-ink',
-      ];
+  <script>
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      buttons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const filter = button.getAttribute('data-style-filter');
-          buttons.forEach((item) => {
-            const isActive = item === button;
-            item.setAttribute('aria-pressed', String(isActive));
-            activeClasses.forEach((name) => item.classList.toggle(name, isActive));
-            inactiveClasses.forEach((name) => item.classList.toggle(name, !isActive));
-          });
-          cards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            const show = filter === 'Semua' || category === filter;
-            card.classList.toggle('hidden', !show);
-          });
+    // Klip hanya dimuat dan diputar selama terlihat.
+    if (!calm) {
+      const watch = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          const video = target as HTMLVideoElement;
+          if (isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('[data-loop]').forEach((video) => watch.observe(video));
+    }
+
+    const buttons = [...document.querySelectorAll<HTMLElement>('[data-style-filter]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-style-card]')];
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.styleFilter;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => {
+          card.hidden = filter !== 'Semua' && card.dataset.category !== filter;
         });
       });
-    })();
+    });
   </script>
 </BaseLayout>

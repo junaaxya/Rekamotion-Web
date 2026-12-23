@@ -55,7 +55,7 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 - Video contoh dan screenshot akan diberikan owner. Sementara itu, pakai placeholder yang diberi tanda jelas, misalnya `TODO: video contoh dari owner`.
 
 ## 6. Halaman
-1. **Beranda:** panggung yang mengetik sebuah ide lalu memutar video hasilnya (`src/data/ideas.ts`), cara kerja 3 langkah, contoh revisi, galeri gaya yang bergerak, jalur suara/caption/musik, tampilan aplikasi, harga, dan FAQ. Klipnya di `public/media/klip`, semuanya dibuat di RekaMotion Studio.
+1. **Beranda:** panggung yang mengetik sebuah ide, memutar video hasilnya, dan mengubah latar menjadi dunia video itu (`src/data/ideas.ts`, dekornya di `public/media/dunia` dari mesin animasi kita), cara kerja 3 langkah, contoh revisi, galeri gaya yang bergerak, jalur suara/caption/musik, tampilan aplikasi, harga, dan FAQ. Klipnya di `public/media/klip`, semuanya dibuat di RekaMotion Studio.
 2. **Harga:** dibaca dari `packages.json`.
 3. **Download:** Windows dan Linux, dengan tombol nonaktif bertuliskan "Segera hadir".
 4. **Kebijakan Privasi**, **Syarat Layanan**, **Pengembalian Dana**, dan **Lisensi:** diberi banner "Draf, belum berlaku" sampai owner menyetujuinya.

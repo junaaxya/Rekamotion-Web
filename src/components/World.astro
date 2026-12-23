@@ -1,0 +1,38 @@
+---
+// Dunia di belakang panggung: dekor dan tokohnya digambar mesin animasi RekaMotion Studio.
+// Tiap ide punya dunia sendiri; yang tidak dipakai turun ke balik tanah, seperti dekor panggung.
+import { ideas } from '../data/ideas';
+---
+
+<div class="world" data-world-root aria-hidden="true">
+  {ideas.map((idea, i) => (
+    <div class="sky" data-world={i} data-on={i === 0 ? '' : undefined} style={`--top:${idea.world.sky[0]};--low:${idea.world.sky[1]}`}></div>
+  ))}
+  <div class="stars"></div>
+  <span class="sun"></span>
+  {[['cloud-a', 0], ['cloud-b', -26], ['cloud-c', -52]].map(([name, delay]) => (
+    <svg class={`cloud ${name}`} style={`animation-delay:${delay}s`} viewBox="0 0 120 52">
+      <path d="M24 46a16 16 0 0 1-2-32 24 24 0 0 1 44-5 18 18 0 0 1 28 11 13.500 13.500 0 0 1 2 26z"></path>
+    </svg>
+  ))}
+  <div class="set">
+    {ideas.map((idea, i) => (
+      <div class="scene" data-world={i} data-on={i === 0 ? '' : undefined}>
+        {idea.world.far && <div class="far" style={`--img:url(/media/dunia/${idea.world.far}.webp)`}></div>}
+        <div class="near" style={`--img:url(/media/dunia/${idea.world.near}.webp)`}></div>
+      </div>
+    ))}
+  </div>
+  <div class="ground"></div>
+  <div class="cast">
+    {ideas.map((idea, i) => (
+      <div class="walkers" data-world={i} data-on={i === 0 ? '' : undefined}>
+        {idea.world.cast.map((name, k) => (
+          <div class="walker" style={`--k:${k}`}>
+            <span class={`actor ${name === 'meong' ? 'actor-wide' : ''}`} data-actor style={`--img:url(/media/dunia/tokoh-${name}.webp)`}></span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

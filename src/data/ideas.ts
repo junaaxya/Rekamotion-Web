@@ -7,6 +7,8 @@ export interface Idea {
   shape: 'tegak' | 'lebar';
   /** Warna latar panggung selama video ini diputar. */
   field: string;
+  /** Dekor dan tokoh di belakangnya, dari public/media/dunia. */
+  world: { sky: [string, string]; near: string; far?: string; cast: string[] };
 }
 
 export const ideas: Idea[] = [
@@ -17,6 +19,7 @@ export const ideas: Idea[] = [
     style: 'Twist Story',
     shape: 'tegak',
     field: '#8f6fd6',
+    world: { sky: ['#c3b4f2', '#ffe3d3'], near: 'satpam', far: 'satpam-jauh', cast: ['joko', 'raka'] },
   },
   {
     clip: 'kopi',
@@ -25,6 +28,7 @@ export const ideas: Idea[] = [
     style: 'Product Promo',
     shape: 'lebar',
     field: '#dba276',
+    world: { sky: ['#ffd9ae', '#fff3e2'], near: 'kopi', far: 'satpam-jauh', cast: ['barista'] },
   },
   {
     clip: 'airlaut',
@@ -32,7 +36,8 @@ export const ideas: Idea[] = [
     short: 'Minum air laut',
     style: 'Twist Story',
     shape: 'tegak',
-    field: '#2f9fc4',
+    field: '#efc98a',
+    world: { sky: ['#9fdcf5', '#e9fbf6'], near: 'airlaut', far: 'airlaut-jauh', cast: ['haus'] },
   },
   {
     clip: 'kucing',
@@ -41,5 +46,6 @@ export const ideas: Idea[] = [
     style: 'Social Reels',
     shape: 'tegak',
     field: '#f4c22f',
+    world: { sky: ['#ffd873', '#fff6d3'], near: 'kucing', far: 'kucing-jauh', cast: ['meong', 'raka'] },
   },
 ];

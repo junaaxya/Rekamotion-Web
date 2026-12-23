@@ -23,7 +23,7 @@ const first = ideas[0];
         class="stage-video"
         data-stage-video
         data-shape={first.shape}
-        src={`/media/klip/${first.clip}.mp4`}
+        src={`/video/${first.clip}.mp4`}
         poster={`/media/klip/${first.clip}.webp`}
         width="540"
         height="960"
@@ -207,7 +207,7 @@ const first = ideas[0];
       strip.style.setProperty('--strip', `url(/media/klip/${idea.clip}-strip.webp)`);
       video.dataset.shape = idea.shape;
       video.poster = `/media/klip/${idea.clip}.webp`;
-      video.src = `/media/klip/${idea.clip}.mp4`;
+      video.src = `/video/${idea.clip}.mp4`;
       video.setAttribute('aria-label', `Video hasil ide: ${idea.prompt}`);
       video.removeAttribute('data-out');
       run();

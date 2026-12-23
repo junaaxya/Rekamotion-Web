@@ -55,7 +55,7 @@ const takes = [
         preload="none"
         aria-label={i === 0 ? 'Cerita Lupa Bayar Parkir, versi awal' : `Cerita yang sama setelah pesan: ${take.say}`}
       >
-        <source src={`/media/klip/revisi-${take.id}.mp4`} type="video/mp4" />
+        <source src={`/video/revisi-${take.id}.mp4`} type="video/mp4" />
       </video>
     ))}
   </div>
@@ -72,7 +72,7 @@ const takes = [
       controls
       playsinline
       preload="none"
-      src="/media/contoh-lupa-bayar-parkir.mp4"
+      src="/video/contoh-lupa-bayar-parkir.mp4"
     ></video>
     <form method="dialog" class="mt-2 flex items-center justify-between gap-4 pl-2 text-sm text-[#b8aca3]">
       Diputar tanpa suara.

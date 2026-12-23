@@ -55,7 +55,7 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 - Video contoh dan screenshot akan diberikan owner. Sementara itu, pakai placeholder yang diberi tanda jelas, misalnya `TODO: video contoh dari owner`.
 
 ## 6. Halaman
-1. **Beranda:** panggung yang mengetik sebuah ide, memutar video hasilnya, dan mengubah latar menjadi dunia video itu (`src/data/ideas.ts`, dekornya di `public/media/dunia` dari mesin animasi kita), cara kerja 3 langkah, contoh revisi, galeri gaya yang bergerak, jalur suara/caption/musik, tampilan aplikasi, harga, dan FAQ. Klipnya di `public/media/klip`, semuanya dibuat di RekaMotion Studio.
+1. **Beranda:** panggung yang mengetik sebuah ide, memutar video hasilnya, dan mengubah latar menjadi dunia video itu (`src/data/ideas.ts`, dekornya di `public/media/dunia` dari mesin animasi kita), cara kerja 3 langkah, contoh revisi, galeri gaya yang bergerak, jalur suara/caption/musik, tampilan aplikasi, harga, dan FAQ. Klipnya di `public/video` (posternya di `public/media/klip`), semuanya dibuat di RekaMotion Studio.
 2. **Harga:** dibaca dari `packages.json`.
 3. **Download:** Windows dan Linux, dengan tombol nonaktif bertuliskan "Segera hadir".
 4. **Kebijakan Privasi**, **Syarat Layanan**, **Pengembalian Dana**, dan **Lisensi:** diberi banner "Draf, belum berlaku" sampai owner menyetujuinya.
@@ -63,7 +63,7 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 
 ## 7. Teknologi yang disarankan
 - **Astro + Tailwind CSS**, output statis.
-- Hosting: Cloudflare Workers, hanya file statis (`wrangler.jsonc`). Alamat: `rekamotion.navashove.web.id`.
+- Hosting: Cloudflare Workers, file statis (`wrangler.jsonc`); video wajib di `public/video` supaya bisa diputar di Safari (`worker.js`). Alamat: `rekamotion.navashove.web.id`.
 - Ringan dan cepat: target Lighthouse di atas 90, gambar dioptimasi, video contoh pakai `preload="none"` dan poster.
 
 ## 8. Aturan

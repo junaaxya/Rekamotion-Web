@@ -1,4 +1,6 @@
 ---
+import { email, telegram } from '../data/contact';
+
 const navLinks = [
   { href: '/', label: 'Beranda' },
   { href: '/harga', label: 'Harga' },
@@ -45,8 +47,21 @@ const navLinks = [
 
     <div class="mt-6 flex flex-col gap-2 border-t border-ink/10 pt-5 text-sm text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; RekaMotion Labs.</p>
+      <p class="flex flex-wrap gap-x-5">
+        <a
+          href={`mailto:${email}`}
+          class="inline-flex min-h-[44px] items-center rounded-md font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+        >
+          {email}
+        </a>
+        <a
+          href={`https://t.me/${telegram}`}
+          class="inline-flex min-h-[44px] items-center rounded-md font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+        >
+          Telegram @{telegram}
+        </a>
+      </p>
       <p>Windows dan Linux, segera hadir.</p>
     </div>
-    <!-- TODO: tambahkan email kontak resmi setelah domain aktif. -->
   </div>
 </footer>

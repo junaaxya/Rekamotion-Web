@@ -1,6 +1,7 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import Section from '../components/LegalSection.astro';
+import { email } from '../data/contact';
 ---
 
 <LegalLayout
@@ -30,6 +31,6 @@ import Section from '../components/LegalSection.astro';
   </Section>
 
   <Section title="Cara mengajukan">
-    <p>Kirim email dari alamat akunmu, sebutkan nomor pesanan dan alasannya. Kami menjawab paling lama 3 hari kerja, dan uang yang disetujui dikirim paling lama 14 hari kerja. TODO: email resmi, dan cara pengiriman uang sesuai layanan pembayaran.</p>
+    <p>Kirim email ke <a href={`mailto:${email}`}>{email}</a> dari alamat akunmu, sebutkan nomor pesanan dan alasannya. Kami menjawab paling lama 3 hari kerja, dan uang yang disetujui dikirim paling lama 14 hari kerja. TODO: cara pengiriman uang sesuai layanan pembayaran.</p>
   </Section>
 </LegalLayout>

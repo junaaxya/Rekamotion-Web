@@ -1,6 +1,7 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import Section from '../components/LegalSection.astro';
+import { email, telegram } from '../data/contact';
 ---
 
 <LegalLayout
@@ -62,6 +63,6 @@ import Section from '../components/LegalSection.astro';
   </Section>
 
   <Section title="Perubahan dan kontak">
-    <p>Perubahan penting diumumkan di halaman ini sebelum berlaku dan tidak mengurangi paket yang sudah dibayar. TODO: email resmi dan badan usaha RekaMotion Labs.</p>
+    <p>Perubahan penting diumumkan di halaman ini sebelum berlaku dan tidak mengurangi paket yang sudah dibayar. Hubungi kami di <a href={`mailto:${email}`}>{email}</a> atau Telegram <a href={`https://t.me/${telegram}`}>@{telegram}</a>. TODO: badan usaha RekaMotion Labs.</p>
   </Section>
 </LegalLayout>

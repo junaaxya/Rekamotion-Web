@@ -19,18 +19,17 @@ const {
 ---
 
 <!doctype html>
-<html lang="id" class="overflow-x-clip">
+<html lang="id" data-theme="light" class="overflow-x-clip">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e0c0b" />
+    <meta name="theme-color" content="#fdfcfa" />
     <script is:inline>
       (() => {
         try {
           const stored = localStorage.getItem('rekamotion-theme');
-          const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          const theme = stored === 'light' || stored === 'dark' ? stored : systemLight ? 'light' : 'dark';
+          const theme = stored === 'dark' ? 'dark' : 'light';
           document.documentElement.dataset.theme = theme;
         } catch (error) {
           void error;

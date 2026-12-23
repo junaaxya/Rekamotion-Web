@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import Backdrop from '../components/Backdrop.astro';
 import Stage from '../components/Stage.astro';
 import Revision from '../components/Revision.astro';
 import Tracks from '../components/Tracks.astro';
@@ -82,13 +83,15 @@ const faqs = [
   description="Aplikasi desktop dari RekaMotion Labs yang mengubah ide singkat menjadi video animasi pendek lewat chat AI, dengan preview langsung, narasi suara AI, dan ekspor MP4."
   currentPath="/"
 >
-  <section class="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
+  <section class="relative isolate overflow-hidden">
+    <Backdrop />
+    <div class="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-12">
-      <h1 class="text-[clamp(2.6rem,6.6vw,5.9rem)] font-extrabold leading-[0.95] text-ink">
+      <h1 data-quiet class="justify-self-start text-[clamp(2.6rem,6.6vw,5.9rem)] font-extrabold leading-[0.95] text-ink">
         Ketik idenya.<br />Tonton videonya.
       </h1>
       <div class="lg:pb-2">
-        <p class="max-w-md text-lg leading-relaxed text-ink-muted">
+        <p data-quiet class="max-w-md text-lg leading-relaxed text-ink-muted">
           Aplikasi desktop yang mengubah satu kalimat jadi video animasi pendek, lengkap dengan suara dan caption.
         </p>
         <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -100,6 +103,7 @@ const faqs = [
           </a>
           <a
             href="/harga"
+            data-quiet
             class="inline-flex min-h-[48px] items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-accent-strong"
           >
             Lihat harga
@@ -110,14 +114,14 @@ const faqs = [
 
     <div class="mt-8 sm:mt-10">
       <Stage />
-      <p class="mt-3 text-sm text-ink-subtle">
+      <p data-quiet class="mt-3 w-fit text-sm text-ink-subtle">
         Cuplikan video yang dibuat RekaMotion Studio dari ide itu. Diputar tanpa suara, dan waktu pembuatannya tidak ditampilkan.
       </p>
     </div>
 
     <ol class="mt-14 grid gap-8 sm:mt-20 md:grid-cols-3 md:gap-10" id="cara-kerja">
       {steps.map((step, i) => (
-        <li class="flex gap-4">
+        <li data-quiet class="flex gap-4">
           <span class="font-display text-5xl font-bold leading-none text-accent-strong" aria-hidden="true">{i + 1}</span>
           <div>
             <h2 class="text-xl font-semibold text-ink">{step.title}</h2>
@@ -126,6 +130,7 @@ const faqs = [
         </li>
       ))}
     </ol>
+    </div>
   </section>
 
   <section id="revisi" class="flip overflow-hidden py-16 sm:py-24">

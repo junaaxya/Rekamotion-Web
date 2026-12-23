@@ -50,7 +50,7 @@ Tampilkan catatan: "Harga dapat berubah. Model AI yang lebih kuat memakai token 
 ## 5. Brand
 - Logo: `public/brand/logo.svg` dan `public/brand/logo-512.png`.
 - Warna aksen: `#ff6b3d` (hover `#ff8259`). Teks di atas aksen: `#1b0b04`.
-- Tema gelap sebagai dasar. Kesan yang dituju: modern, ramah, kreatif, tidak terlihat seperti template AI generik.
+- Tema terang sebagai bawaan (keputusan owner 23 Desember 2026), tema gelap lewat tombol. Kesan yang dituju: modern, ramah, kreatif, tidak terlihat seperti template AI generik.
 - Bahasa utama Indonesia dengan nada santai tapi jelas. Bahasa Inggris menyusul.
 - Video contoh dan screenshot akan diberikan owner. Sementara itu, pakai placeholder yang diberi tanda jelas, misalnya `TODO: video contoh dari owner`.
 

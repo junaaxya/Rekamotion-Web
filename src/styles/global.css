@@ -130,9 +130,9 @@
 
 html[data-theme="light"],
 html:not([data-theme="light"]) .flip {
-  --color-paper: #f7f2ec;
-  --color-panel: #fffaf4;
-  --color-panel-raised: #efe6dc;
+  --color-paper: #fdfcfa;
+  --color-panel: #f5f1ec;
+  --color-panel-raised: #ebe4dc;
   --color-ink: #221a16;
   --color-ink-muted: #5f524a;
   --color-ink-subtle: #75665c;
@@ -142,9 +142,9 @@ html:not([data-theme="light"]) .flip {
 
 @media (prefers-color-scheme: light) {
   html:not([data-theme]) {
-    --color-paper: #f7f2ec;
-    --color-panel: #fffaf4;
-    --color-panel-raised: #efe6dc;
+    --color-paper: #fdfcfa;
+    --color-panel: #f5f1ec;
+    --color-panel-raised: #ebe4dc;
     --color-ink: #221a16;
     --color-ink-muted: #5f524a;
     --color-ink-subtle: #75665c;
@@ -168,6 +168,12 @@ html[data-theme="light"] .flip {
 .flip {
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+
+/* Pola latar memudar di tepi bawah. Di sekitar teks ia memudar sendiri (Backdrop.astro). */
+.backdrop {
+  color: var(--color-ink);
+  mask-image: linear-gradient(#000 80%, transparent);
 }
 
 /* Panggung di beranda selalu gelap, seperti aplikasinya. Warnanya mengikuti video. */

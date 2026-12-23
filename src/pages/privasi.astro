@@ -32,9 +32,11 @@ import Section from '../components/LegalSection.astro';
 
   <Section title="Yang disimpan server kami">
     <ul>
-      <li><strong>Akun:</strong> alamat email dan tanggal pembuatan. Tidak ada kata sandi; kamu masuk dengan kode yang berlaku 10 menit. Kode dan sesi login disimpan dalam bentuk acak satu arah.</li>
+      <li><strong>Akun:</strong> alamat email, tanggal pembuatan, dan kapan terakhir dipakai. Kalau kamu masuk dengan Google, kami juga menyimpan nomor akun Google-mu; kami tidak meminta akses ke email, kontak, atau berkasmu. Kata sandi, kode, dan sesi login hanya disimpan dalam bentuk acak satu arah.</li>
+      <li><strong>Perangkat:</strong> versi aplikasi, jenis sistem (Linux atau Windows), dan waktu masuk, supaya kamu bisa melihat dan mengeluarkan perangkatmu. Nama komputermu tidak dikirim.</li>
       <li><strong>Paket dan pembayaran:</strong> paket yang dibeli, harga, waktu, dan statusnya. Kami tidak menerima nomor rekening atau data kartumu.</li>
       <li><strong>Pemakaian:</strong> model yang dipakai, jumlah token, lama proses, dan alasan bila gagal. Tanpa isi pesan.</li>
+      <li><strong>Jawaban yang sedang ditulis:</strong> ditahan di memori paling lama 10 menit, supaya bisa dilanjutkan kalau koneksimu putus. Tidak ditulis ke disk.</li>
       <li><strong>Alamat jaringan (IP):</strong> dihitung sebentar di memori untuk mencegah penyalahgunaan, tidak ditulis ke catatan kami.</li>
     </ul>
   </Section>
@@ -43,12 +45,13 @@ import Section from '../components/LegalSection.astro';
     <ul>
       <li><strong>Penyedia model AI dan suara</strong> yang kamu pilih, untuk mengerjakan permintaanmu. Server mereka bisa berada di luar Indonesia.</li>
       <li><strong>Cloudflare</strong>, yang meneruskan sambungan ke server dan website kami.</li>
-      <li><strong>Layanan email dan pembayaran</strong>, untuk mengirim kode login dan memproses pembayaran. TODO: nama resminya diisi setelah layanannya aktif.</li>
+      <li><strong>Google</strong>, hanya kalau kamu memilih masuk dengan Google.</li>
+      <li><strong>Layanan email dan pembayaran</strong>, untuk mengirim kode, pemberitahuan keamanan, dan memproses pembayaran. TODO: nama resminya diisi setelah layanannya aktif.</li>
     </ul>
   </Section>
 
   <Section title="Berapa lama disimpan">
-    <p>Kode login dihapus setelah lewat masa berlakunya. Sesi login berakhir setelah 90 hari. Data akun disimpan selama akunmu ada. TODO: lama penyimpanan catatan pemakaian, transaksi, dan cadangan, diputuskan owner bersama kewajiban pembukuan.</p>
+    <p>Kode dihapus setelah lewat masa berlakunya. Sesi login berakhir setelah 90 hari tidak dipakai, saat kamu keluar, atau saat kamu mengganti kata sandi. Data akun disimpan selama akunmu ada. TODO: lama penyimpanan catatan pemakaian, transaksi, dan cadangan, diputuskan owner bersama kewajiban pembukuan.</p>
   </Section>
 
   <Section title="Hakmu">

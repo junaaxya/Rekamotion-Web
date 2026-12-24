@@ -1,32 +1,32 @@
 {
   "currency": "IDR",
-  "isDraft": true,
+  "isDraft": false,
   "draftBanner": "Harga contoh, belum final.",
   "disclaimer": "Harga dan jumlah token dapat berubah sebelum rilis. Model AI yang lebih kuat memakai token lebih banyak per video.",
   "packages": [
     {
-      "id": "lite",
-      "name": "Lite",
-      "price": "Rp19.000",
+      "id": "coba",
+      "name": "Coba",
+      "price": "Rp15.000",
       "tokens": "1 juta token"
     },
     {
-      "id": "creator",
-      "name": "Creator",
-      "price": "Rp49.000",
+      "id": "rutin",
+      "name": "Rutin",
+      "price": "Rp40.000",
       "tokens": "3 juta token"
     },
     {
-      "id": "pro",
-      "name": "Pro",
-      "price": "Rp99.000",
+      "id": "kreator",
+      "name": "Kreator",
+      "price": "Rp85.000",
       "tokens": "7 juta token"
     },
     {
       "id": "studio",
       "name": "Studio",
-      "price": "Rp199.000",
-      "tokens": "16 juta token"
+      "price": "Rp200.000",
+      "tokens": "18 juta token"
     }
   ]
 }

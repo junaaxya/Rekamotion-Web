@@ -188,13 +188,22 @@ const faqs = [
           Proyek dan hasil ekspornya tersimpan di komputermu. Aplikasinya membawa proyek contoh dan panduan singkat untuk mulai.
         </p>
       </div>
+      {/* Aplikasinya juga punya tampilan terang dan gelap: yang terlihat mengikuti tema website. */}
       <img
         src="/media/studio.webp"
         alt="Tampilan RekaMotion Studio: kolom chat, preview video, narasi, musik, dan efek suara"
         width="1440"
         height="900"
         loading="lazy"
-        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top"
+        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top in-data-[theme=dark]:hidden"
+      />
+      <img
+        src="/media/studio-gelap.webp"
+        alt="Tampilan gelap RekaMotion Studio: kolom chat, preview video, narasi, musik, dan efek suara"
+        width="1440"
+        height="900"
+        loading="lazy"
+        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top in-data-[theme=light]:hidden"
       />
     </div>
   </section>

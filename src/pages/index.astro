@@ -180,7 +180,7 @@ const faqs = [
     </div>
   </section>
 
-  <section id="tampilan" class="flip pt-16 sm:pt-24">
+  <section id="tampilan" class="flip py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
         <h2 class="text-4xl font-bold sm:text-6xl">Chat di kiri, video di kanan.</h2>
@@ -188,14 +188,14 @@ const faqs = [
           Proyek dan hasil ekspornya tersimpan di komputermu. Aplikasinya membawa proyek contoh dan panduan singkat untuk mulai.
         </p>
       </div>
-      {/* Aplikasinya juga punya tampilan terang dan gelap: yang terlihat mengikuti tema website. */}
+      {/* Aplikasinya juga punya tampilan terang dan gelap: yang terlihat mengikuti tema website. Gambarnya tampil utuh, tidak dipotong. */}
       <img
         src="/media/studio.webp"
         alt="Tampilan RekaMotion Studio: kolom chat, preview video, narasi, musik, dan efek suara"
         width="1440"
         height="900"
         loading="lazy"
-        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top in-data-[theme=dark]:hidden"
+        class="mt-10 h-auto w-full rounded-2xl shadow-2xl in-data-[theme=dark]:hidden"
       />
       <img
         src="/media/studio-gelap.webp"
@@ -203,7 +203,7 @@ const faqs = [
         width="1440"
         height="900"
         loading="lazy"
-        class="mt-10 aspect-[16/9] w-full rounded-t-3xl object-cover object-top in-data-[theme=light]:hidden"
+        class="mt-10 h-auto w-full rounded-2xl shadow-2xl in-data-[theme=light]:hidden"
       />
     </div>
   </section>
